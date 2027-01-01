@@ -105,7 +105,11 @@ export default function Header({ onSearch, onProduct, open, user, count }) {
       <div className="header-actions">
         <button className="button outline header-upload" onClick={() => open('prescription')}><Icon name="upload" size={17} /> Upload prescription</button>
         <ThemeToggle />
-        <button className="icon-button" onClick={() => open('account')} aria-label={user ? 'Account for ' + user.name : 'Account'}><Icon name="user" /></button>
+        {user ? <button className="button outline small account-pill" onClick={() => open('account')} aria-label={'Account for ' + user.name}>
+          <Icon name="user" size={16} />
+          <span className="account-pill-label">{user.name}</span>
+          <span className="badge role-badge">{user.role}</span>
+        </button> : <button className="icon-button" onClick={() => open('account')} aria-label="Account"><Icon name="user" /></button>}
         <button className="icon-button cart-button" onClick={() => open('cart')} aria-label={'Cart, ' + count + ' items'}>
           <Icon name="bag" /><span key={count} className="cart-count">{count}</span>
         </button>

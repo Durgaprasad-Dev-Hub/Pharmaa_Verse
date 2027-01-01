@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Icon from './Icon';
 
-export default function Dialog({ title, drawer, onClose, children }) {
+export default function Dialog({ title, drawer, workspace, onClose, children }) {
   const ref = useRef(null);
   useEffect(function () {
     const dialog = ref.current;
@@ -15,7 +15,8 @@ export default function Dialog({ title, drawer, onClose, children }) {
     };
   }, []);
 
-  return <dialog ref={ref} className={drawer ? 'dialog drawer' : 'dialog'} aria-labelledby="dialog-title"
+  const className = workspace ? 'dialog workspace-dialog' : drawer ? 'dialog drawer' : 'dialog';
+  return <dialog ref={ref} className={className} aria-labelledby="dialog-title"
     onCancel={event => { event.preventDefault(); onClose(); }}
     onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="dialog-inner">

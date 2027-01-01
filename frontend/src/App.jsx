@@ -274,7 +274,9 @@ export default function App() {
       <span>Course demonstration</span>
     </div></footer>
     <div aria-live="polite" className={notice ? 'toast visible' : 'toast'}>{notice}</div>
-    {modal && <Dialog key={modal.name} title={title} drawer={['cart', 'account', 'filters', 'prescription'].includes(modal.name)}
+    {modal && <Dialog key={modal.name} title={title}
+      drawer={['cart', 'filters', 'prescription'].includes(modal.name)}
+      workspace={modal.name === 'account'}
       onClose={() => open(null)}>{content}</Dialog>}
   </>;
 }
