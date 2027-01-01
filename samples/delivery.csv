@@ -1,0 +1,5 @@
+medicineId,supplierId,lot,expiry,quantity
+med-001,supplier-demo,DELIVERY-101,2030-12-31,25
+med-003,supplier-demo,DELIVERY-102,2030-12-31,15
+med-002,supplier-demo,EXPIRED-103,2020-01-01,50
+med-004,supplier-demo,BAD-104,2030-12-31,abc
