@@ -23,8 +23,8 @@ async function start() {
   if (!settings.jwtSecret || settings.jwtSecret.length < 32) throw new Error('Set a JWT_SECRET of at least 32 characters in backend/.env.');
   await database.connect();
   lowStock.schedule();
-  app.listen(settings.port, '127.0.0.1', function () {
-    console.log('Pharma Verse at http://127.0.0.1:' + settings.port + ' (' + settings.mode + ')');
+  app.listen(settings.port, settings.host, function () {
+    console.log('Pharma Verse listening on ' + settings.host + ':' + settings.port + ' (' + settings.mode + ')');
   });
 }
 

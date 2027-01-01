@@ -43,15 +43,35 @@ Open `/login` and enter the account's email and password, then select its role. 
 | Variable | Value |
 | --- | --- |
 | `PORT` | `3000` by default |
+| `HOST` | `127.0.0.1` locally. Set `0.0.0.0` on Render |
 | `DB_MODE` | `dual` by default. Use `sqlite` or `mongo` for the individual database demos |
 | `MONGO_URL` | `mongodb://127.0.0.1:27017/pharma_verse` or a MongoDB Atlas connection string |
-| `SQLITE_FILE` | `./data/pharmacy.sqlite`, relative to the backend folder |
+| `DATA_DIR` | `./data` by default. Holds SQLite, reports, and error logs |
+| `SQLITE_FILE` | Optional override for the SQLite path. Defaults to `pharmacy.sqlite` inside `DATA_DIR` |
 | `JWT_SECRET` | Required at server startup, at least 32 characters |
 | `DEMO_PASSWORD` | Required only for the demo seed command |
 
 Use a separate SQLite file or MongoDB database for each standalone phase demo. Dual mode assumes the pair of databases starts empty or was previously used together in dual mode.
 
 The local Git tag `v1-sqlite` defaults to SQLite and `v2-mongodb` defaults to MongoDB. The `main` branch defaults to dual mode. An existing `.env` overrides those defaults. Use the matching tagged `.env.example` in a fresh checkout, or set `DB_MODE` for the phase you want to present.
+
+## Deploy on Render
+
+Create one [Node Web Service](https://render.com/docs/web-services) from the GitHub repository's `main` branch. Leave **Root Directory** blank so the build can access both folders.
+
+| Render setting | Value |
+| --- | --- |
+| Build Command | `npm --prefix backend ci && npm --prefix frontend ci --include=dev && npm --prefix frontend run build` |
+| Start Command | `npm --prefix backend start` |
+| Health Check Path | `/api/health` |
+
+Set `HOST=0.0.0.0`, a Node version compatible with the project such as `NODE_VERSION=24.24.0`, a fresh `JWT_SECRET` of at least 32 characters, and `MONGO_URL` with your Atlas connection string and database name. Render provides `PORT`. Allow the service's outbound IP ranges in [Atlas](https://render.com/docs/connect-to-mongodb-atlas).
+
+For dual mode, set `DB_MODE=dual`, attach a [persistent disk](https://render.com/docs/disks) at `/var/data` on a paid instance, and set `DATA_DIR=/var/data`. Use a fresh Atlas database for the hosted app. For a free preview with persistent application records, set `DB_MODE=mongo` and use Atlas. Report and log files on a free instance are temporary.
+
+To provision demo accounts and sample stock, set a fresh `DEMO_PASSWORD` and run `npm --prefix backend run seed` once from the running service's shell. For an instance without shell access, start with `npm --prefix backend run seed && npm --prefix backend start` and switch to the normal start command after seeding. Seeding in the running service lets SQLite write to the mounted disk.
+
+Open the service URL for the React catalog. Check `/login`, `/register`, `/api/catalog`, and `/api/health` on the same URL.
 
 ## Read the backend
 
